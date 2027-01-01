@@ -1,0 +1,7 @@
+body{margin:0;padding:12px;background:#1d302c;color:#e9e4d4;font:500 15px 'Chakra Petch',sans-serif;max-width:900px;margin:auto}
+h1{margin:0 0 8px;font-size:28px}
+div{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}
+button{font:inherit;color:inherit;background:#2d4a43;border:0;border-bottom:3px solid #132220;border-radius:4px;padding:6px 10px;cursor:pointer}
+button.on{background:#f2a93b;color:#1d302c}
+canvas{width:100%;touch-action:manipulation;display:block}
+input{flex:1;font:inherit;padding:6px}
