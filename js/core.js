@@ -12,7 +12,7 @@ let W,H,g,saved,mode=0,running=false,brush='P',bd=0,pick=null,at=0;
 const empty=()=>Array.from({length:H},()=>Array(W).fill(null));
 const inside=(x,y)=>x>=0&&y>=0&&x<W&&y<H;
 const cell=(t,d,x,y)=>({t,d,x,y,a:d});
-const pack=()=>{const o=[];g.forEach((r,y)=>r.forEach((p,x)=>p&&o.push([p.t,p.d,x,y].join(',')));return o.join(' ')};
+const pack=()=>{const o=[];g.forEach((r,y)=>r.forEach((p,x)=>p&&o.push([p.t,p.d,x,y].join(','))));return o.join(' ')};
 function unpack(s){g=empty();s.split(' ').filter(Boolean).forEach(q=>{const [t,d,x,y]=q.split(',');if(NAMES[t]&&inside(+x,+y))g[+y][+x]=cell(t,+d&3,+x,+y)})}
 function store(){if(mode<0)try{localStorage.setItem('gearyard',pack())}catch(e){}}
 function load(m){
