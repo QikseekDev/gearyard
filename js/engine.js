@@ -26,12 +26,29 @@ function tick(){
   if(!saved)saved=pack();
   g.forEach((r,y)=>r.forEach((p,x)=>{if(p){p.x=x;p.y=y;p.a=p.d}}));
   at=performance.now();
-  each('F',(p,x,y)=>{const d=p.d,bx=x-DX[d],by=y-DY[d],s=inside(bx,by)&&g[by][bx];if(s&&s.t!='X'&&s.t!='T')insert(x+DX[d],y+DY[d],d,cell(s.t,s.d,x,y))});
+  each('F',(p,x,y)=>{
+    const d=p.d,bx=x-DX[d],by=y-DY[d],s=inside(bx,by)&&g[by][bx];
+    if(s&&s.t!='X'&&s.t!='T')insert(x+DX[d],y+DY[d],d,cell(s.t,s.d,x,y));
+  });
+  const bloom=g.flat().filter(p=>p&&p.t=='B');
+  for(const p of bloom){
+    const q=find(p);if(!q)continue;
+    const [x,y]=q;
+    for(let d=0;d<4;d++){
+      const nx=x+DX[d],ny=y+DY[d];
+      if(inside(nx,ny)&&(!g[ny][nx]||g[ny][nx].t=='T'))g[ny][nx]=cell('B',p.d,nx,ny);
+    }
+  }
   for(const t of ['S','Z']){
     const done=new Set();
-    g.forEach((r,y)=>r.forEach((p,x)=>{if(p&&p.t==t&&!done.has(p)){done.add(p);for(let i=0;i<4;i++){const q=g[y+DY[i]]?.[x+DX[i]];if(q)q.d=(q.d+(t=='S'?1:3))%4}}}));
+    g.forEach((r,y)=>r.forEach((p,x)=>{
+      if(p&&p.t==t&&!done.has(p)){
+        done.add(p);
+        for(let i=0;i<4;i++){const q=g[y+DY[i]]?.[x+DX[i]];if(q)q.d=(q.d+(t=='S'?1:3))%4}
+      }
+    }));
   }
   each('P',(p,x,y)=>{if(insert(x+DX[p.d],y+DY[p.d],p.d,p))g[y][x]=null});
-  if(mode>=0&&!g.flat().some(p=>p&&p.t=='T')){running=false;$('msg').textContent='Yard cleared';ui(true)}
+  if(mode>=0&&!g.flat().some(p=>p&&p.t=='T')){running=false;$('#msg').textContent='Yard cleared';ui(true)}
   store.dirty=true;
 }
